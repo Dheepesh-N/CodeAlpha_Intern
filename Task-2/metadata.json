@@ -1,0 +1,6 @@
+{
+  "name": "Project Management Tool",
+  "description": "A clean, minimal, and beginner-friendly project management frontend featuring projects, custom task boards, and state tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
