@@ -1,0 +1,48 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Order Successful | Aetheria Shop{% endblock %}
+
+{% block content %}
+<div class="success-container">
+    <div class="success-card">
+        <div class="success-icon-wrapper">
+            <div class="success-circle">
+                <i class="fa-solid fa-circle-check success-check-icon"></i>
+            </div>
+            <div class="confetti-glow"></div>
+        </div>
+
+        <h1 class="success-title">Order Successful!</h1>
+        <p class="success-message">Thank you for your purchase. Your order has been received and is being processed.</p>
+
+        <div class="order-receipt-box">
+            <h3>Receipt Summary</h3>
+            <div class="receipt-row">
+                <span class="receipt-label">Order Number:</span>
+                <span class="receipt-value text-glow">#{{ order.id }}</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Total Amount Paid:</span>
+                <span class="receipt-value">${{ order.total_price }}</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Delivery Address:</span>
+                <span class="receipt-value">{{ order.address }}, {{ order.city }}</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Est. Delivery:</span>
+                <span class="receipt-value text-success">3-5 Business Days</span>
+            </div>
+        </div>
+
+        <div class="success-actions">
+            <a href="{% url 'shop:product_list' %}" class="btn btn-primary">
+                <i class="fa-solid fa-bag-shopping"></i> Continue Shopping
+            </a>
+            <a href="{% url 'shop:order_history' %}" class="btn btn-outline">
+                <i class="fa-solid fa-clock-rotate-left"></i> View Order History
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

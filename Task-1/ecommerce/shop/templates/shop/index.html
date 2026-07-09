@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Aetheria | Premium E-Commerce{% endblock %}</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'shop/style.css' %}">
+</head>
+<body>
+    <!-- Top Progress Bar (Visual Polish) -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container navbar">
+            <a href="{% url 'shop:product_list' %}" class="logo">
+                <span class="logo-accent">Aetheria</span>Shop
+            </a>
+
+            <!-- Search Bar -->
+            <form action="{% url 'shop:product_list' %}" method="GET" class="search-form">
+                <input type="text" name="q" placeholder="Search premium items..." value="{{ query|default:'' }}" class="search-input">
+                <button type="submit" class="search-btn"><i class="fa fa-search"></i></button>
+            </form>
+
+            <nav class="nav-links">
+                <a href="{% url 'shop:product_list' %}" class="nav-link {% if request.resolver_match.url_name == 'product_list' and not selected_category %}active{% endif %}">
+                    <i class="fa-solid fa-house"></i> Home
+                </a>
+                
+                <a href="{% url 'shop:cart_detail' %}" class="nav-link cart-link {% if request.resolver_match.url_name == 'cart_detail' %}active{% endif %}">
+                    <i class="fa-solid fa-cart-shopping"></i> Cart
+                    <span class="cart-badge" id="cartBadge">{{ cart|length }}</span>
+                </a>
+
+                {% if request.user.is_authenticated %}
+                    <div class="user-dropdown">
+                        <button class="dropdown-trigger">
+                            <i class="fa-solid fa-user-circle"></i> {{ request.user.username }}
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="{% url 'shop:order_history' %}" class="dropdown-item">
+                                <i class="fa-solid fa-box-open"></i> Order History
+                            </a>
+                            <hr class="dropdown-divider">
+                            <form action="{% url 'shop:logout' %}" method="POST" style="margin: 0;">
+                                {% csrf_token %}
+                                <button type="submit" class="dropdown-item logout-btn" style="width: 100%; border: none; background: none; text-align: left; cursor: pointer;">
+                                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="{% url 'shop:login' %}" class="nav-link btn btn-outline">Login</a>
+                    <a href="{% url 'shop:register' %}" class="nav-link btn btn-primary">Register</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <!-- Notification Toast Messages -->
+    {% if messages %}
+        <div class="toast-container" id="toastContainer">
+            {% for message in messages %}
+                <div class="toast toast-{{ message.tags }}">
+                    <i class="fa {% if message.tags == 'success' %}fa-check-circle{% elif message.tags == 'error' %}fa-exclamation-circle{% else %}fa-info-circle{% endif %}"></i>
+                    <span class="toast-message">{{ message }}</span>
+                    <button class="toast-close" onclick="this.parentElement.remove()">&times;</button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Aetheria Shop. Designed for developers and creators.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core Script -->
+    <script src="{% static 'shop/main.js' %}"></script>
+</body>
+</html>

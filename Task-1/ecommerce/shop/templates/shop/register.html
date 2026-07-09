@@ -1,0 +1,40 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Register | Aetheria Premium{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2 class="auth-title">Create Account</h2>
+        <p class="auth-subtitle">Register to manage orders and checkout secure transactions.</p>
+        
+        <form method="POST" action="{% url 'shop:register' %}{% if request.GET.next %}?next={{ request.GET.next }}{% endif %}" class="auth-form">
+            {% csrf_token %}
+            
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    <input type="{{ field.field.widget.input_type|default:'text' }}" 
+                           name="{{ field.html_name }}" 
+                           id="{{ field.id_for_label }}" 
+                           required 
+                           class="form-control"
+                           {% if field.value %}value="{{ field.value }}"{% endif %}>
+                    {% if field.help_text %}
+                        <small class="form-text-muted">{{ field.help_text|safe }}</small>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            
+            <button type="submit" class="btn btn-primary btn-lg btn-block auth-btn">
+                <i class="fa-solid fa-user-plus"></i> Register
+            </button>
+        </form>
+
+        <p class="auth-footer-text">
+            Already have an account? 
+            <a href="{% url 'shop:login' %}{% if request.GET.next %}?next={{ request.GET.next }}{% endif %}" class="text-glow">Login Here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
